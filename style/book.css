@@ -3,3 +3,46 @@
    var(--paper)  the paper itself     var(--ink)  the writing     var(--soft)  small writing     var(--line)  thin lines
    var(--hue)    the colour of the subject, readable on the paper  var(--tint) the same, very light, for areas
    Sizes only in em or %, never in px: the child can choose the size of the writing itself. */
+
+/* ---- the chapters of the NCERT books. Everything here has a class of its own, the other books of this class look as before.
+   display:flow-root instead of block: the app never cuts such a box between two pages. */
+.under{color:var(--soft);font-size:1.02em;margin:-.7em 0 1.5em;line-height:1.45}
+h2 .k{display:inline-block;min-width:1.7em;padding:0 .35em;line-height:1.7em;border-radius:.55em;background:var(--hue);color:var(--paper);text-align:center;font-size:.82em;margin-right:.6em;vertical-align:.08em}
+h2.n{padding-left:1.9em;text-indent:-1.9em}
+h2.n .k{text-indent:0}
+/* one word of the chapter */
+.w{display:flow-root;padding:.05em 0 .15em .85em;margin:0 0 .95em;border-left:.22em solid var(--hue)}
+.w>b{font-size:1.1em;color:var(--hue);font-weight:780}
+.w>i{font-style:normal;color:var(--soft);margin-left:.5em;font-size:.94em}
+.w>p{margin:.15em 0 0}
+/* boxes: easy words, from life, do not mix up, a trick, an example, the examination */
+.box{padding:.85em 1em .4em;margin:.9em 0 1.1em;border-radius:1.05em;background:var(--tint)}
+.box p{margin:0 0 .55em}
+.box .t{display:flow-root}
+.box .tag{display:block;color:var(--hue);font-size:.84em;font-weight:780;margin:0 0 .3em}
+.life{background:rgba(18,128,90,.11)}.life .tag{color:#12805A}
+.trap{background:rgba(200,54,44,.11)}.trap .tag{color:#C8362C}
+.trick{background:rgba(206,137,0,.15)}.trick .tag{color:#A86F00}
+.ex,.exam{background:none;border:.1em solid var(--line)}
+.st{position:relative;padding-left:1.15em}
+.st::before{content:"";position:absolute;left:.1em;top:.52em;width:.42em;height:.42em;border-radius:50%;background:var(--hue)}
+/* a formula */
+.f{display:flow-root;margin:.9em 0 1.1em;padding:.9em 1em .55em;border-radius:1.05em;background:var(--tint)}
+.f .eq{padding:0;margin:0 0 .5em;text-align:center;font-size:1.36em;font-weight:720;line-height:1.5;color:var(--ink)}
+.f .eq::before{content:none}
+.key{border-top:.08em solid var(--line);padding-top:.5em}
+.key p{margin:0 0 .3em;font-size:.95em;line-height:1.4}.key b{color:var(--hue);margin-right:.35em}
+.fr{display:inline-block;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .18em}
+.fr>span{display:block;padding:0 .25em}.fr>span:first-child{border-bottom:.08em solid currentColor}
+/* a drawing. class "no" keeps the voice from reading the letters in it */
+.pic.no{padding:0;margin:.9em 0 .5em;color:inherit}.pic.no::before{content:none}
+.pic svg{width:100%;height:auto;margin:0 auto}
+.pic .s{fill:none;stroke:var(--ink);stroke-width:2}.pic .u{fill:none;stroke:var(--hue);stroke-width:2.6}
+.pic .d{fill:none;stroke:var(--soft);stroke-width:1.6;stroke-dasharray:5 5}
+.pic .h{fill:var(--hue)}.pic .g{fill:var(--tint)}.pic .i{fill:var(--ink)}.pic .p{fill:#D2453A}.pic .m{fill:#2F6FDB}.pic .gr{fill:#2E8B57}.pic .ye{fill:#E2A100}
+.pic .rs{fill:none;stroke:#D2453A;stroke-width:2.4}.pic .bs{fill:none;stroke:#2F6FDB;stroke-width:2.4}
+.pic text{fill:var(--ink);font-weight:650;font-size:14px;text-anchor:middle}.pic text.on{fill:#fff;font-size:17px}.pic text.l{text-anchor:start}.pic text.b{font-size:17px;font-weight:760}
+.cap{color:var(--soft);font-size:.88em;text-align:center;line-height:1.4;margin:0 0 1.2em}
+.code{display:flow-root;white-space:pre-wrap;font:600 .86em/1.5 monospace;background:var(--tint);border-radius:.8em;padding:.8em .9em;margin:.7em 0 1em}
+.code.see{background:none;border:1px solid var(--line,#8884)}
+.code.see .tag{display:inline}

@@ -1,0 +1,9 @@
+{
+  "id": "physics",
+  "title": "Physics",
+  "hindi": "भौतिक विज्ञान",
+  "about": "NCERT: charge, light, atoms",
+  "icon": "bolt",
+  "colour": "#1D4ED8",
+  "series": "physics"
+}

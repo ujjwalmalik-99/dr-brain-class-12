@@ -1,0 +1,9 @@
+{
+  "id": "chem",
+  "title": "NCERT Chemistry",
+  "hindi": "रसायन विज्ञान",
+  "about": "NCERT: solutions, reactions, atoms",
+  "icon": "flask",
+  "colour": "#0F766E",
+  "series": "chem"
+}

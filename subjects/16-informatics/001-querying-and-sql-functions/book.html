@@ -1,0 +1,143 @@
+<p class="chapter">Informatics Practices, NCERT chapter 1</p>
+<h1>Querying and SQL Functions</h1>
+<p class="under">SQL के फलन और पूछताछ</p>
+<div class="rule"><p>Database में लाखों लाइनें होती हैं। SQL वह भाषा है जिसमें तुम सवाल पूछते हो और जवाब एक पल में आता है।</p></div>
+<div class="box easy"><div class="t"><b class="tag">आसान भाषा में</b><p>किराना दुकान की मोटी कॉपी सोचो। "आज कितने पेन बिके?" हाथ से गिनो तो घंटा लगेगा। SQL से एक लाइन लिखो और जवाब सामने।</p></div></div>
+<h2 class="n"><span class="k">1</span>पहले ये शब्द</h2>
+<div class="w"><b>Table (relation)</b><i>तालिका</i><p>लाइनों और कॉलम वाली सूची।</p></div>
+<div class="w"><b>Row (tuple)</b><i>पंक्ति</i><p>एक चीज़ की पूरी जानकारी।</p></div>
+<div class="w"><b>Column (attribute)</b><i>स्तंभ</i><p>एक ही तरह की जानकारी, जैसे सिर्फ कीमत।</p></div>
+<div class="w"><b>Degree</b><i>कोटि</i><p><b>कॉलम</b> की गिनती।</p></div>
+<div class="w"><b>Cardinality</b><i>गणनांक</i><p><b>पंक्तियों</b> की गिनती।</p></div>
+<div class="w"><b>Query</b><i>पूछताछ</i><p>Database से पूछा गया सवाल।</p></div>
+<div class="w"><b>Function</b><i>फलन</i><p>छोटी मशीन: कुछ डालो, नतीजा निकले।</p></div>
+<p>इस चैप्टर में यही table बार-बार आएगी। नाम: <b>SALES</b></p>
+<table><tr><th> Id</th><th>Item</th><th>City</th><th>Qty</th><th>Price</th></tr><tr><td>1</td><td>Pen</td><td>Agra</td><td>10</td><td>5</td></tr><tr><td>2</td><td>Book</td><td>Meerut</td><td>4</td><td>60</td></tr><tr><td>3</td><td>Pen</td><td>Meerut</td><td>20</td><td>5</td></tr><tr><td>4</td><td>Bag</td><td>Agra</td><td>2</td><td>400</td></tr><tr><td>5</td><td>Book</td><td>Agra</td><td>6</td><td>60</td></tr></table>
+<div class="box trick"><div class="t"><b class="tag">याद रखने का तरीका</b><p><b>D</b>egree = <b>D</b>aayen-baayen गिनो (कॉलम)। Cardinality = ऊपर-नीचे गिनो (पंक्तियाँ)।</p></div></div>
+<h3>खुद जाँचो</h3>
+<div q="1">The number of columns in a table is its <ans>degree</ans>.<small>Degree = कॉलम, cardinality = पंक्तियाँ।</small></div>
+<h2 class="n"><span class="k">2</span>दो तरह के function</h2>
+<table><tr><th></th><th>Single row</th><th>Multiple row (aggregate)</th></tr><tr><td>कितनी पंक्ति पर</td><td>एक-एक पर</td><td>पूरे समूह पर</td></tr><tr><td>जवाब</td><td>हर पंक्ति का एक</td><td>समूह का <b>एक</b></td></tr><tr><td>कहाँ लिख सकते हैं</td><td>SELECT, WHERE, ORDER BY</td><td>SELECT (और HAVING)</td></tr><tr><td>उदाहरण</td><td>ROUND, UPPER, YEAR</td><td>SUM, MAX, COUNT</td></tr></table>
+<div class="box life"><div class="t"><b class="tag">रोज़ की ज़िंदगी से</b><p>Single row: हर बच्चे की ऊँचाई नापो, 40 जवाब। Aggregate: क्लास की औसत ऊँचाई, एक जवाब।</p></div></div>
+<h3>खुद जाँचो</h3>
+<div q="2">SUM() is a <ans>multiple row</ans> function.<small>पूरे समूह का एक जवाब।</small></div>
+<div q="3">In the SALES table one row tells about one sale. A row is also called a <ans>tuple</ans>.<small>Row = tuple, column = attribute.</small></div>
+<h2 class="n"><span class="k">3</span>Numeric functions: संख्या वाले</h2>
+<table><tr><th> Function</th><th>क्या करता है</th><th>उदाहरण</th><th>जवाब</th></tr><tr><td><b>POWER</b>(x, y)</td><td>x की घात y</td><td>POWER(2, 5)</td><td>32</td></tr><tr><td><b>ROUND</b>(n, d)</td><td>d दशमलव तक</td><td>ROUND(45.678, 1)</td><td>45.7</td></tr><tr><td>ROUND(n)</td><td>पूरी संख्या तक</td><td>ROUND(45.678)</td><td>46</td></tr><tr><td>ROUND(n, -2)</td><td>सैकड़े तक</td><td>ROUND(1234, -2)</td><td>1200</td></tr><tr><td><b>MOD</b>(a, b)</td><td>भाग का <b>बचा हुआ</b></td><td>MOD(17, 5)</td><td>2</td></tr></table>
+<div class="code">SELECT Item, Qty * Price AS Total
+FROM SALES;</div>
+<div class="code see"><b class="tag">Output</b>
+Pen   50
+Book  240
+Pen   100
+Bag   800
+Book  360</div>
+<div class="w"><b>AS (alias)</b><i>उपनाम</i><p>नतीजे के कॉलम को अपना नाम देना।</p></div>
+<h3>खुद जाँचो</h3>
+<div q="4"><b>What is the output of MOD(17, 5)?</b><p><ans>2</ans></p><small>17 = 5 x 3 + 2, बचा 2.</small></div>
+<div q="5"><b>What is the output of ROUND(45.678, 1)?</b><p><ans>45.7</ans></p><small>एक दशमलव तक, अगला अंक 7 है इसलिए बढ़ेगा।</small></div>
+<h2 class="n"><span class="k">4</span>String functions: अक्षर वाले</h2>
+<div class="w"><b>String</b><i>अक्षरों की लड़ी</i><p>नाम, शहर, email. हमेशा ' ' में लिखो।</p></div>
+<p>नीचे हर जगह शब्द है <b>'Computer'</b>। अक्षर 1 से गिनो: C1 o2 m3 p4 u5 t6 e7 r8.</p>
+<table><tr><th> Function</th><th>क्या करता है</th><th>जवाब</th></tr><tr><td><b>UPPER</b> / UCASE</td><td>सब बड़े अक्षर</td><td>COMPUTER</td></tr><tr><td><b>LOWER</b> / LCASE</td><td>सब छोटे अक्षर</td><td>computer</td></tr><tr><td><b>LENGTH</b></td><td>अक्षर गिनो</td><td>8</td></tr><tr><td><b>LEFT</b>(s, 4)</td><td>बाएँ से 4</td><td>Comp</td></tr><tr><td><b>RIGHT</b>(s, 3)</td><td>दाएँ से 3</td><td>ter</td></tr><tr><td><b>MID</b>(s, 4, 3)</td><td>4 से शुरू, 3 अक्षर</td><td>put</td></tr><tr><td><b>INSTR</b>(s, 'p')</td><td>p कहाँ है</td><td>4</td></tr><tr><td>INSTR(s, 'z')</td><td>नहीं मिला</td><td>0</td></tr></table>
+<div class="w"><b>LTRIM, RTRIM, TRIM</b><i>खाली जगह काटना</i><p>LTRIM = बाईं, RTRIM = दाईं, TRIM = दोनों ओर की।</p></div>
+<div class="box trap"><div class="t"><b class="tag">यहाँ गलती होती है</b><p>MID, SUBSTR और SUBSTRING एक ही काम करते हैं। Python में गिनती 0 से होती है, <b>SQL में 1 से</b>।</p></div></div>
+<div class="box life"><div class="t"><b class="tag">रोज़ की ज़िंदगी से</b><p>Email से नाम निकालना हो: INSTR से @ की जगह ढूँढो, फिर LEFT से उससे एक कम तक काट लो।</p></div></div>
+<div class="code">SELECT LEFT('ravi@mail',
+  INSTR('ravi@mail', '@') - 1);</div>
+<div class="code see"><b class="tag">Output</b>
+ravi</div>
+<h3>खुद जाँचो</h3>
+<div q="6"><b>What is the output of MID('Computer', 4, 3)?</b><p><ans>put</ans></p><small>4 से शुरू करो, 3 अक्षर लो: p, u, t.</small></div>
+<div q="7"><b>What is the output of LEFT('Computer', 4)?</b><p><ans>Comp</ans></p><small>बाएँ से 4 अक्षर।</small></div>
+<div q="8">INSTR returns <ans>0</ans> when the text is not found.<small>गिनती 1 से शुरू है, इसलिए 0 का मतलब नहीं मिला।</small></div>
+<div q="9"><b>Which function removes spaces from both sides?</b><p><ans>TRIM</ans></p><small>L = left, R = right, सिर्फ TRIM = दोनों।</small></div>
+<h2 class="n"><span class="k">5</span>Date functions: तारीख वाले</h2>
+<p>तारीख ऐसे लिखते हैं: <b>'YYYY-MM-DD'</b>। नीचे तारीख है '1947-08-15'.</p>
+<table><tr><th> Function</th><th>जवाब</th></tr><tr><td>DAY</td><td>15</td></tr><tr><td>MONTH</td><td>8</td></tr><tr><td><b>MONTHNAME</b></td><td>August</td></tr><tr><td>YEAR</td><td>1947</td></tr><tr><td><b>DAYNAME</b></td><td>Friday</td></tr><tr><td>NOW()</td><td>अभी की तारीख <b>और समय</b></td></tr><tr><td>DATE(NOW())</td><td>सिर्फ आज की तारीख</td></tr></table>
+<div class="box trap"><div class="t"><b class="tag">यहाँ गलती होती है</b><p>MONTH संख्या देता है (8), MONTHNAME नाम देता है (August)। DAY तारीख देता है (15), DAYNAME दिन का नाम (Friday)।</p></div></div>
+<h3>खुद जाँचो</h3>
+<div q="10"><b>What is the output of MONTHNAME('1947-08-15')?</b><p><ans>August</ans></p><small>NAME लगा हो तो नाम आएगा।</small></div>
+<div q="11"><b>Which function gives the present date and time together?</b><p><ans>NOW()</ans></p><small>NOW = अभी, तारीख और समय दोनों।</small></div>
+<h2 class="n"><span class="k">6</span>Aggregate: समूह का एक जवाब</h2>
+<table><tr><th> Function</th><th>क्या देता है</th><th>SALES पर</th></tr><tr><td><b>MAX</b>(Price)</td><td>सबसे बड़ा</td><td>400</td></tr><tr><td><b>MIN</b>(Price)</td><td>सबसे छोटा</td><td>5</td></tr><tr><td><b>SUM</b>(Qty)</td><td>जोड़</td><td>42</td></tr><tr><td><b>AVG</b>(Price)</td><td>औसत</td><td>106</td></tr><tr><td><b>COUNT</b>(*)</td><td>सारी पंक्तियाँ</td><td>5</td></tr></table>
+<div class="w"><b>NULL</b><i>खाली मान</i><p>जानकारी है ही नहीं। 0 नहीं, खाली।</p></div>
+<div class="box trap"><div class="t"><b class="tag">यहाँ गलती होती है</b><p><b>COUNT(*)</b> सारी पंक्तियाँ गिनता है। <b>COUNT(column)</b> खाली (NULL) वाली छोड़ देता है। यह फ़र्क परीक्षा का पक्का सवाल है।</p></div></div>
+<div class="w"><b>DISTINCT</b><i>अलग-अलग</i><p>दोहराव हटाकर। COUNT(DISTINCT Item) = 3 (Pen, Book, Bag)।</p></div>
+<h3>खुद जाँचो</h3>
+<div q="12">A column has 10 rows and 3 of them are NULL. COUNT(column) gives <ans>7</ans>.<small>10 - 3 = 7. NULL नहीं गिने जाते।</small></div>
+<div q="13">AVG(Price) gives the <ans>average</ans> of the prices.<small>AVG = average = औसत।</small></div>
+<h2 class="n"><span class="k">7</span>GROUP BY और HAVING</h2>
+<div class="w"><b>GROUP BY</b><i>समूह बनाओ</i><p>एक जैसे मान वाली पंक्तियों की ढेरियाँ।</p></div>
+<div class="w"><b>HAVING</b><i>समूह पर शर्त</i><p>कौन सी ढेरी दिखानी है।</p></div>
+<div class="w"><b>ORDER BY</b><i>क्रम में लगाओ</i><p>ASC = छोटे से बड़ा, DESC = बड़े से छोटा।</p></div>
+<p>सवाल: हर चीज़ कुल कितनी बिकी?</p>
+<div class="code">SELECT Item, SUM(Qty)
+FROM SALES
+GROUP BY Item;</div>
+<div class="code see"><b class="tag">Output</b>
+Pen   30
+Book  10
+Bag   2</div>
+<p>सवाल: सिर्फ वे चीज़ें जो 5 से ज़्यादा बिकीं?</p>
+<div class="code">SELECT Item, SUM(Qty)
+FROM SALES
+GROUP BY Item
+HAVING SUM(Qty) &gt; 5;</div>
+<div class="code see"><b class="tag">Output</b>
+Pen   30
+Book  10</div>
+<div class="rule"><p>WHERE पंक्ति को छाँटता है, <b>ढेरी बनने से पहले</b>। HAVING ढेरी को छाँटता है, <b>बनने के बाद</b>।</p></div>
+<div class="box life"><div class="t"><b class="tag">रोज़ की ज़िंदगी से</b><p>WHERE: गंदे आलू पहले ही अलग कर दो। GROUP BY: आकार के हिसाब से ढेरी लगाओ। HAVING: सिर्फ बड़ी ढेरी बेचो।</p></div></div>
+<div class="box trick"><div class="t"><b class="tag">याद रखने का तरीका</b><p>लिखने का क्रम: SELECT, FROM, <b>W</b>HERE, <b>G</b>ROUP BY, <b>H</b>AVING, <b>O</b>RDER BY. याद रखो: "<b>W</b>o <b>G</b>aya <b>H</b>ai <b>O</b>ffice."</p></div></div>
+<h3>खुद जाँचो</h3>
+<div q="14"><b>Which clause puts a condition on groups?</b><p><ans>HAVING</ans></p><small>GROUP BY के बाद की शर्त HAVING में।</small></div>
+<div q="15"><b>In which order are these written?</b><p><ans>WHERE, GROUP BY, HAVING, ORDER BY</ans></p><small>पहले पंक्ति छाँटो, फिर ढेरी, फिर ढेरी छाँटो, फिर क्रम।</small></div>
+<div q="16">ORDER BY Price DESC shows the <ans>highest</ans> price first.<small>DESC = descending = बड़े से छोटा।</small></div>
+<h2 class="n"><span class="k">8</span>दो table पर काम</h2>
+<p>दो club हैं:</p>
+<table><tr><th> CRICKET: Id</th><th>Name</th></tr><tr><td>1</td><td>Asha</td></tr><tr><td>2</td><td>Ravi</td></tr><tr><td>3</td><td>Imran</td></tr></table>
+<p>और दूसरा:</p>
+<table><tr><th> CHESS: Id</th><th>Name</th></tr><tr><td>2</td><td>Ravi</td></tr><tr><td>4</td><td>Meena</td></tr></table>
+<figure class="pic no"><svg viewBox="0 0 340 150"><circle class="g" cx="130" cy="70" r="58"/><circle class="g" cx="210" cy="70" r="58"/><circle class="u" cx="130" cy="70" r="58"/><circle class="u" cx="210" cy="70" r="58"/><text x="104" y="64">Asha</text><text x="104" y="86">Imran</text><text x="170" y="75">Ravi</text><text x="236" y="75">Meena</text><text x="100" y="146">CRICKET</text><text x="240" y="146">CHESS</text></svg></figure>
+<table><tr><th> काम</th><th>मतलब</th><th>नतीजा</th></tr><tr><td><b>UNION</b></td><td>दोनों में से किसी में भी, दोहराव एक बार</td><td>Asha, Ravi, Imran, Meena</td></tr><tr><td><b>INTERSECT</b></td><td>जो <b>दोनों</b> में</td><td>Ravi</td></tr><tr><td><b>MINUS</b></td><td>पहले में है, दूसरे में नहीं</td><td>CRICKET - CHESS = Asha, Imran</td></tr></table>
+<div class="box trap"><div class="t"><b class="tag">यहाँ गलती होती है</b><p>UNION, INTERSECT, MINUS तभी चलेंगे जब दोनों table में <b>कॉलम की गिनती और प्रकार एक जैसे</b> हों।</p></div></div>
+<h3>Cartesian product (x)</h3>
+<p>हर पंक्ति को हर पंक्ति से जोड़ो।</p>
+<div class="f"><p class="no eq">Degree = जोड़, Cardinality = गुणा</p></div>
+<div class="box ex"><div class="t"><b class="tag">हल करके देखो</b><p><b>CRICKET में 3 पंक्ति, 2 कॉलम। CHESS में 2 पंक्ति, 2 कॉलम। CRICKET x CHESS का degree और cardinality?</b></p><p class="st">Degree = 2 + 2 = <b>4</b></p></div><p class="st">Cardinality = 3 x 2 = <b>6</b></p></div>
+<h3>खुद जाँचो</h3>
+<div q="17">Rows that are present in both tables are given by <ans>INTERSECT</ans>.<small>जो दोनों में common है।</small></div>
+<div q="18">Table A has 4 rows and table B has 5 rows. A x B has <ans>20</ans> rows.<small>4 x 5 = 20.</small></div>
+<div q="19">Table A has 3 columns and table B has 2 columns. A x B has <ans>5</ans> columns.<small>Degree जुड़ता है: 3 + 2 = 5.</small></div>
+<h2 class="n"><span class="k">9</span>JOIN: काम की जोड़ी ही बनाओ</h2>
+<div class="w"><b>JOIN</b><i>जोड़</i><p>दो table की वे पंक्तियाँ मिलाओ जिनमें <b>शर्त पूरी</b> हो।</p></div>
+<div class="w"><b>Primary key</b><i>मुख्य कुंजी</i><p>हर पंक्ति की अलग पहचान, जैसे roll number.</p></div>
+<div class="w"><b>Foreign key</b><i>बाहरी कुंजी</i><p>दूसरे table की primary key, जो यहाँ रिश्ता बताने आई है।</p></div>
+<p>ITEM में चीज़ों के नाम हैं, RATE में उनके दाम। दोनों को <b>Code</b> जोड़ता है।</p>
+<table><tr><th> ITEM: Code</th><th>Name</th></tr><tr><td>1</td><td>Pen</td></tr><tr><td>2</td><td>Book</td></tr><tr><td>3</td><td>Bag</td></tr></table>
+<p>और दूसरा:</p>
+<table><tr><th> RATE: Code</th><th>Size</th><th>Price</th></tr><tr><td>1</td><td>Small</td><td>5</td></tr><tr><td>1</td><td>Big</td><td>10</td></tr><tr><td>2</td><td>Big</td><td>60</td></tr></table>
+<div class="code">SELECT * FROM ITEM I
+JOIN RATE R ON I.Code = R.Code;</div>
+<div class="code see"><b class="tag">Output</b>
+1  Pen   1  Small  5
+1  Pen   1  Big    10
+2  Book  2  Big    60</div>
+<p>Bag नहीं आया, क्योंकि RATE में उसका Code है ही नहीं।</p>
+<h3>NATURAL JOIN</h3>
+<div class="code">SELECT * FROM ITEM
+NATURAL JOIN RATE;</div>
+<div class="code see"><b class="tag">Output</b>
+1  Pen   Small  5
+1  Pen   Big    10
+2  Book  Big    60</div>
+<div class="box easy"><div class="t"><b class="tag">आसान भाषा में</b><p>JOIN में Code <b>दो बार</b> आया, NATURAL JOIN में <b>एक बार</b>। बस यही फ़र्क है।</p></div></div>
+<div class="rule"><p>N table जोड़ने के लिए <b>N - 1</b> join चाहिए।</p></div>
+<h3>खुद जाँचो</h3>
+<div q="20"><b>What is the difference in the result of NATURAL JOIN?</b><p><ans>The common column comes only once</ans></p><small>दोहराया हुआ कॉलम हट जाता है।</small></div>
+<div q="21"><b>How many joins are needed to combine 4 tables?</b><p><ans>3</ans></p><small>N - 1 = 4 - 1 = 3.</small></div>
+<h2 class="n"><span class="k">10</span>एक नज़र में पूरा चैप्टर</h2>
+<table><tr><th> बात</th><th>एक लाइन</th></tr><tr><td>MOD</td><td><ans>भाग का बचा हुआ</ans></td></tr><tr><td>MID(s, p, n)</td><td><ans>p से शुरू, n अक्षर</ans></td></tr><tr><td>COUNT(*) / COUNT(col)</td><td><ans>सब / NULL छोड़कर</ans></td></tr><tr><td>WHERE / HAVING</td><td><ans>पंक्ति / समूह</ans></td></tr><tr><td>Cartesian</td><td><ans>degree जोड़, cardinality गुणा</ans></td></tr><tr><td>NATURAL JOIN</td><td><ans>common कॉलम एक बार</ans></td></tr></table>
+<div class="box exam"><div class="t"><b class="tag">परीक्षा का सवाल</b><p><b>WHERE और HAVING में फ़र्क लिखो। (2 अंक)</b></p><p class="st">WHERE पंक्ति पर, समूह बनने से पहले। HAVING समूह पर, GROUP BY के बाद।</p></div><p class="st">HAVING में SUM, COUNT जैसे aggregate लिख सकते हैं, WHERE में नहीं।</p></div>
+<div class="box exam"><div class="t"><b class="tag">परीक्षा का सवाल</b><p><b>Single row और aggregate function में दो फ़र्क। (2 अंक)</b></p><p class="st">हर पंक्ति का जवाब / समूह का एक जवाब। WHERE में चल सकता है / नहीं चल सकता।</p></div></div>

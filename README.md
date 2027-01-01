@@ -34,14 +34,15 @@ Everything a child of class 12 learns in the app "Dr Brain School" lies in this 
 ```
 class.json                          {"class": 12, "state": "UP"}  only for another state, see below
 subjects/
-  01-english/                       one folder for each subject, 01, 02, 03 ... is the order in the app
+  01-physics/ ... 19-fineart/       the subjects of NCERT for class 12. Point 001 of each is the first chapter of its book
+  31-english/                       one folder for each subject, the number is the order in the app
     subject.json                    name, colour and icon of the subject
     001-names-of-people-places/     one folder for each point, 001, 002, 003 ... is the way the child goes
       point.json                    title and chapter
       questions.json                all questions of the point
       book.html                     the book of the point: one file for the whole book
       img/                          pictures of the book, only when there are any
-  02-words/                         the only subject of the kind "words": a.json, b.json ... instead of points
+  32-words/                         the only subject of the kind "words": a.json, b.json ... instead of points
 style/book.css                      optional: how all books of this class look
 tools/build.py                      the check. Do not change it
 ```
@@ -74,15 +75,15 @@ If all points of a subject are replaced by completely different ones, change `"s
 
 ## A new subject
 
-Make the folder `subjects/07-computer/` with `subject.json` and at least one point. It appears in the app at the next start.
+Make the folder `subjects/20-music/` with `subject.json` and at least one point. It appears in the app at the next start.
 
 ```json
 {
-  "id": "computer",
-  "title": "Computer",
-  "hindi": "कंप्यूटर",
-  "about": "Parts, internet, safety",
-  "icon": "board",
+  "id": "music",
+  "title": "Music",
+  "hindi": "संगीत",
+  "about": "Raag, taal, instruments",
+  "icon": "music",
   "colour": "#1F6F8B"
 }
 ```
@@ -191,6 +192,21 @@ What has a finished look:
 | `<img src="img/heart.webp">` | a picture out of `img/` of this point, at most 200 KB. Also `<img src="https://...">`, see "Pictures", and drawings as `<svg>` right in the text |
 | `<section style="page-break-before: always">` | begins on a new page |
 
+**The chapters of the NCERT books** (`01-physics` to `19-fineart`) use more looks. They stand in `style/book.css` of this class and work in every book here:
+
+| Write | For |
+|---|---|
+| `<p class="under">` | the Hindi title below the title |
+| `<h2 class="n"><span class="k">1</span>...</h2>` | a part with its number |
+| `<div class="w"><b>Word</b><i>हिंदी</i><p>...</p></div>` | one word of the chapter and what it means |
+| `<div class="box easy"><div class="t"><b class="tag">आसान भाषा में</b><p>...</p></div></div>`, also `life`, `trap`, `trick` | in easy words, from daily life, the usual mistake, how to remember it. `t` keeps the head and the first lines together on one page |
+| `<div class="box ex">`, `<div class="box exam">`, every step a `<p class="st">` | a solved example, an examination question with what the answer needs |
+| `<div class="f">` with `<p class="no eq">` and `<div class="key">` | a formula and what every sign means. `<span class="fr">` is a fraction |
+| `<figure class="pic no"><svg viewBox="0 0 340 200">` | a drawing. Its colours are classes, see the file |
+| `<div class="code">`, `<div class="code see">` | a program and what it shows, at most 12 lines |
+
+The order of such a chapter: the idea in two lines, easy words, the words of the chapter, then part after part (rule, everyday example, mistake, questions), at the end everything at a glance and examination questions. Everything is said in own words, nothing is taken from the schoolbook.
+
 You are free to use your own `style="..."` or a `<style>` in the book: columns, colours, frames. Use the colours of the paper, because the child can choose white, yellow or dark paper: `var(--ink)` writing, `var(--hue)` the subject, `var(--tint)` light area, `var(--soft)` small writing, `var(--line)` lines, `var(--paper)` paper. Sizes only in `em` or `%`. For all books of the class at once: `style/book.css`.
 
 A good book teaches first and lists afterwards: what is it, why, an example, then the table. Say hard things in simple Hindi as well. Whoever has read the book can answer every question of the point.
@@ -208,7 +224,7 @@ Use only pictures that everybody may use (own drawings, public domain, CC0). A p
 
 ## Words
 
-`subjects/02-words/` (`"id": "words"`, `"kind": "words"`, once in a class) has one file for each letter, one word in every line:
+`subjects/32-words/` (`"id": "words"`, `"kind": "words"`, once in a class) has one file for each letter, one word in every line:
 
 ```json
 {"n": 12, "word": "brave", "means": "बहादुर, निडर", "wrong": ["डरपोक", "धीमा", "गहरा", "पुराना", "ज़ोर से"]}

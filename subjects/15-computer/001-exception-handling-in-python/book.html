@@ -1,0 +1,115 @@
+<p class="chapter">Computer Science, NCERT chapter 1</p>
+<h1>Exception Handling in Python</h1>
+<p class="under">पाइथन में अपवाद प्रबंधन</p>
+<div class="rule"><p>गलती होगी ही। अच्छा program वह है जो गलती पर गिरे नहीं, सँभल जाए।</p></div>
+<div class="box easy"><div class="t"><b class="tag">आसान भाषा में</b><p>गाड़ी में airbag होता है। रोज़ काम नहीं आता, पर टक्कर में जान बचाता है। <b>try और except</b> program के airbag हैं।</p></div></div>
+<h2 class="n"><span class="k">1</span>तीन तरह की गलती</h2>
+<table><tr><th> गलती</th><th>कब पता चलती है</th><th>उदाहरण</th></tr><tr><td><b>Syntax error</b></td><td>चलने से <b>पहले</b></td><td>colon या bracket भूल गए</td></tr><tr><td><b>Runtime error</b></td><td>चलते <b>समय</b></td><td>0 से भाग</td></tr><tr><td><b>Logical error</b></td><td>नतीजा देखकर</td><td>जोड़ की जगह घटा दिया</td></tr></table>
+<div class="w"><b>Syntax</b><i>वाक्य रचना</i><p>भाषा के लिखने के नियम।</p></div>
+<div class="w"><b>Syntax error (parsing error)</b><i>वाक्य रचना की गलती</i><p>नियम टूटा, इसलिए program शुरू ही नहीं होता।</p></div>
+<div class="w"><b>Exception</b><i>अपवाद</i><p>चलते समय आई गड़बड़ी, जिसे Python एक object बनाकर बताता है।</p></div>
+<div class="code">if 5 &gt; 2
+    print("yes")</div>
+<p>यहाँ पहली लाइन में <b>:</b> नहीं है। Python पहले ही रोक देगा: SyntaxError.</p>
+<div class="code">print(10 / 0)</div>
+<p>यहाँ लिखावट सही है, पर काम नामुमकिन है। चलने पर: ZeroDivisionError.</p>
+<div class="box trap"><div class="t"><b class="tag">यहाँ गलती होती है</b><p>हर syntax error एक exception है, पर हर exception syntax error <b>नहीं</b> है। यह लाइन परीक्षा में बार-बार आती है।</p></div></div>
+<h3>खुद जाँचो</h3>
+<div q="1">A missing colon after an if line gives a <ans>SyntaxError</ans>.<small>भाषा का नियम टूटा: SyntaxError.</small></div>
+<div q="2">A syntax error is found <ans>before the program runs</ans>.<small>जब तक ठीक न करो, program शुरू नहीं होगा।</small></div>
+<h2 class="n"><span class="k">2</span>Built-in exceptions</h2>
+<div class="w"><b>Built-in exception</b><i>अंतर्निर्मित अपवाद</i><p>जो Python में पहले से बने हैं।</p></div>
+<div class="w"><b>User-defined exception</b><i>अपना बनाया अपवाद</i><p>जो programmer खुद बनाता है।</p></div>
+<table><tr><th> नाम</th><th>कब आता है</th><th>उदाहरण</th></tr><tr><td><b>ZeroDivisionError</b></td><td>0 से भाग</td><td>5 / 0</td></tr><tr><td><b>ValueError</b></td><td>प्रकार सही, कीमत गलत</td><td>int("abc")</td></tr><tr><td><b>TypeError</b></td><td>गलत प्रकार मिलाया</td><td>"5" + 5</td></tr><tr><td><b>NameError</b></td><td>नाम बना ही नहीं</td><td>print(x), x कहीं नहीं</td></tr><tr><td><b>IndexError</b></td><td>list की हद से बाहर</td><td>3 चीज़ें, माँगी 10वीं</td></tr><tr><td><b>ImportError</b></td><td>module नहीं मिला</td><td>गलत नाम import</td></tr><tr><td><b>IOError</b></td><td>file नहीं खुली</td><td>file है ही नहीं</td></tr><tr><td><b>EOFError</b></td><td>input() को कुछ नहीं मिला</td><td>पढ़ने को डाटा खत्म</td></tr><tr><td><b>IndentationError</b></td><td>खाली जगह गलत</td><td>if के अंदर space नहीं</td></tr><tr><td><b>KeyboardInterrupt</b></td><td>चलते program को keyboard से रोका</td><td>Ctrl + C</td></tr><tr><td><b>OverflowError</b></td><td>संख्या हद से बड़ी</td><td>बहुत बड़ा हिसाब</td></tr></table>
+<div class="box trick"><div class="t"><b class="tag">याद रखने का तरीका</b><p><b>Value बनाम Type</b>: int("abc") में string देना ठीक था, पर <b>कीमत</b> गलत थी: ValueError. "5" + 5 में <b>प्रकार</b> ही गलत है: TypeError.</p></div></div>
+<div class="box life"><div class="t"><b class="tag">रोज़ की ज़िंदगी से</b><p>ATM में चार अंक की जगह अक्षर दबाओ: ValueError. ATM में card की जगह बिस्कुट डालो: TypeError.</p></div></div>
+<h3>खुद जाँचो</h3>
+<div q="3"><b>What does int("hello") raise?</b><p><ans>ValueError</ans></p><small>String देना सही था, पर उसमें संख्या नहीं थी।</small></div>
+<div q="4"><b>What does "5" + 5 raise?</b><p><ans>TypeError</ans></p><small>String और number जुड़ नहीं सकते।</small></div>
+<div q="5">A list has 3 items and you ask for item number 10. You get an <ans>IndexError</ans>.<small>Index list की हद से बाहर है।</small></div>
+<div q="6">print(total) is run but total was never made. You get a <ans>NameError</ans>.<small>जो नाम बना ही नहीं, उसे Python नहीं जानता।</small></div>
+<div q="7"><b>What is raised when a file cannot be opened?</b><p><ans>IOError</ans></p><small>IO = Input Output.</small></div>
+<h2 class="n"><span class="k">3</span>खुद exception उठाना: raise और assert</h2>
+<div class="w"><b>raise</b><i>उठाना</i><p>अपनी मर्ज़ी से exception फेंकना।</p></div>
+<div class="w"><b>assert</b><i>दावा करना</i><p>"यह सच होना चाहिए।" झूठ निकला तो <b>AssertionError</b>.</p></div>
+<h3>raise</h3>
+<div class="code">age = -5
+if age &lt; 0:
+    raise ValueError("Wrong age")
+print("This line will not run")</div>
+<div class="code see"><b class="tag">Output</b>
+ValueError: Wrong age</div>
+<div class="rule"><p>raise के बाद उसी block की अगली लाइन नहीं चलती।</p></div>
+<h3>assert</h3>
+<div class="code">def root(n):
+    assert n &gt;= 0, "Minus number"
+    return n ** 0.5
+print(root(9))
+print(root(-4))</div>
+<div class="code see"><b class="tag">Output</b>
+3.0
+AssertionError: Minus number</div>
+<div class="box life"><div class="t"><b class="tag">रोज़ की ज़िंदगी से</b><p>Entry gate पर guard पूछता है: ticket है? है तो अंदर, नहीं तो वहीं रोक। assert वही guard है, इसलिए function की <b>शुरुआत</b> में लिखते हैं।</p></div></div>
+<div class="w"><b>Traceback</b><i>त्रुटि का रास्ता</i><p>Python का बताया रास्ता कि कौन सी लाइन, किस function से होते हुए गलती आई। आखिरी लाइन सबसे पहले पढ़ो।</p></div>
+<h3>खुद जाँचो</h3>
+<div q="8"><b>Which word lets a programmer throw an exception by choice?</b><p><ans>raise</ans></p><small>raise ValueError("message").</small></div>
+<div q="9">If the condition after assert is false, Python raises <ans>AssertionError</ans>.<small>assert का दावा झूठा निकला।</small></div>
+<div q="10"><b>Which lines are skipped after raise in the same block?</b><p><ans>All the lines below it</ans></p><small>raise आते ही सीधा handler की ओर छलाँग।</small></div>
+<h2 class="n"><span class="k">4</span>Exception handling क्या है</h2>
+<div class="w"><b>Exception handling</b><i>अपवाद प्रबंधन</i><p>गड़बड़ी के लिए पहले से code तैयार रखना, ताकि program अचानक बंद न हो।</p></div>
+<div class="w"><b>Exception handler</b><i>सँभालने वाला code</i><p>जो उस गड़बड़ी के समय चलता है।</p></div>
+<div class="w"><b>Throwing</b><i>फेंकना</i><p>exception object बनाकर runtime system को देना।</p></div>
+<div class="w"><b>Catching</b><i>पकड़ना</i><p>सही handler मिल जाना और चल जाना।</p></div>
+<div class="w"><b>Call stack</b><i>बुलाने का क्रम</i><p>कौन सा function किसने बुलाया, उसकी सूची।</p></div>
+<figure class="pic no"><svg viewBox="0 0 340 236"><g class="g"><rect x="90" y="6" width="160" height="34" rx="8"/><rect x="90" y="58" width="160" height="34" rx="8"/><rect x="70" y="110" width="200" height="34" rx="8"/></g><rect class="h" x="10" y="186" width="140" height="38" rx="8"/><rect class="g" x="190" y="186" width="140" height="38" rx="8"/><path class="s" d="M170 40V56M165 50L170 56L175 50M170 92V108M165 102L170 108L175 102M130 144L84 184M84 176V184H92M210 144L256 184M248 184H256V176"/><text x="170" y="28">गलती हुई</text><text x="170" y="80">Exception object बना</text><text x="170" y="132">Handler ढूँढो, पीछे की ओर</text><text class="on" x="80" y="210">मिला: पकड़ा</text><text x="260" y="210">नहीं: बंद</text><text x="80" y="164">हाँ</text><text x="264" y="164">नहीं</text></svg></figure>
+<h3>फ़ायदे</h3>
+<ul><li>Program अचानक बंद नहीं होता।</li><li>असली काम का code और गलती सँभालने का code <b>अलग</b> रहते हैं।</li><li>हर तरह की गलती के लिए अलग संदेश दे सकते हैं।</li></ul>
+<h3>खुद जाँचो</h3>
+<div q="11">Finding the right handler and running it is called <ans>catching</ans> an exception.<small>फेंकना = throw, पकड़ना = catch.</small></div>
+<div q="12"><b>What is the main use of exception handling?</b><p><ans>The program does not stop suddenly</ans></p><small>गड़बड़ी पर भी program सँभलकर चलता है।</small></div>
+<div q="13">The list of functions that called one another is the <ans>call stack</ans>.<small>Handler इसी सूची में पीछे की ओर ढूँढा जाता है।</small></div>
+<h2 class="n"><span class="k">5</span>try और except</h2>
+<div class="code">try:
+    a = int(input("Number: "))
+    print(100 / a)
+except ZeroDivisionError:
+    print("Zero not allowed")
+except ValueError:
+    print("Type a number")
+print("Next line")</div>
+<ul><li><b>try</b>: जिस code पर शक हो।</li><li><b>except</b>: गलती आई तो क्या करना है।</li><li>एक try के साथ <b>कई except</b> हो सकते हैं।</li></ul>
+<table><tr><th> तुमने लिखा</th><th>क्या छपेगा</th></tr><tr><td>5</td><td>20.0 फिर Next line</td></tr><tr><td>0</td><td>Zero not allowed फिर Next line</td></tr><tr><td>abc</td><td>Type a number फिर Next line</td></tr></table>
+<div class="box trap"><div class="t"><b class="tag">यहाँ गलती होती है</b><p>try में जहाँ गलती आई, उसके <b>नीचे की try वाली लाइनें छूट जाती हैं</b>। वापस नहीं आते।</p></div></div>
+<h3>बिना नाम का except</h3>
+<div class="code">except:
+    print("Some error")</div>
+<p>यह हर बची हुई गलती पकड़ता है। इसलिए इसे हमेशा <b>सबसे आखिर</b> में लिखते हैं।</p>
+<h3>खुद जाँचो</h3>
+<div q="14">The code that may cause an error is placed inside the <ans>try</ans> block.<small>शक वाला code try में।</small></div>
+<div q="15">An except without any name must be written <ans>last</ans>.<small>पहले खास गलतियाँ, आखिर में बाकी सब।</small></div>
+<div q="16"><b>How many except blocks can one try block have?</b><p><ans>More than one</ans></p><small>हर गलती के लिए अलग except लिख सकते हैं।</small></div>
+<h2 class="n"><span class="k">6</span>else और finally</h2>
+<div class="code">try:
+    a = int(input("Number: "))
+    r = 100 / a
+except ZeroDivisionError:
+    print("Zero not allowed")
+else:
+    print("Answer", r)
+finally:
+    print("Done")</div>
+<table><tr><th> Block</th><th>कब चलता है</th></tr><tr><td>try</td><td>हमेशा शुरू होता है</td></tr><tr><td>except</td><td><b>गलती आई</b> तो</td></tr><tr><td>else</td><td>गलती <b>नहीं</b> आई तो</td></tr><tr><td>finally</td><td><b>हर हाल में</b></td></tr></table>
+<p>अब तीन अलग input देकर देखो:</p>
+<table><tr><th> तुमने लिखा</th><th>क्या छपेगा</th></tr><tr><td>4</td><td>Answer 25.0 फिर Done</td></tr><tr><td>0</td><td>Zero not allowed फिर Done</td></tr><tr><td>abc</td><td>Done, <b>फिर</b> ValueError दिखेगा</td></tr></table>
+<div class="box easy"><div class="t"><b class="tag">आसान भाषा में</b><p>आखिरी हालत ध्यान से देखो: abc के लिए कोई except नहीं था। फिर भी <b>finally पहले चला</b>, उसके बाद Python ने गलती दोबारा उठाई।</p></div></div>
+<div class="box life"><div class="t"><b class="tag">रोज़ की ज़िंदगी से</b><p>मैच जीतो (else) या हारो (except), आखिर में मैदान की बत्ती तो बंद करनी ही है (finally)। इसलिए file बंद करने का काम finally में लिखते हैं।</p></div></div>
+<div class="box trick"><div class="t"><b class="tag">याद रखने का तरीका</b><p>क्रम याद रखो: <b>T-E-E-F</b> = try, except, else, finally.</p></div></div>
+<h3>खुद जाँचो</h3>
+<div q="17"><b>Which block runs whether an error comes or not?</b><p><ans>finally</ans></p><small>finally हर हाल में चलता है।</small></div>
+<div q="18">The else block of a try statement runs when <ans>no exception occurs</ans>.<small>सब ठीक रहा तो else.</small></div>
+<div q="19"><b>What is the correct order of the blocks?</b><p><ans>try, except, else, finally</ans></p><small>T-E-E-F.</small></div>
+<div q="20"><b>There is no matching except, but there is a finally block. What happens first?</b><p><ans>The finally block runs</ans></p><small>पहले finally, फिर exception दोबारा उठता है।</small></div>
+<h2 class="n"><span class="k">7</span>एक नज़र में पूरा चैप्टर</h2>
+<table><tr><th> शब्द</th><th>एक लाइन</th></tr><tr><td>Syntax error</td><td><ans>चलने से पहले वाली गलती</ans></td></tr><tr><td>Exception</td><td><ans>चलते समय वाली गलती</ans></td></tr><tr><td>raise</td><td><ans>खुद उठाना</ans></td></tr><tr><td>assert</td><td><ans>शर्त झूठी तो AssertionError</ans></td></tr><tr><td>except</td><td><ans>गलती पकड़ने वाला</ans></td></tr><tr><td>finally</td><td><ans>हर हाल में</ans></td></tr></table>
+<div class="box exam"><div class="t"><b class="tag">परीक्षा का सवाल</b><p><b>"हर syntax error exception है, पर हर exception syntax error नहीं।" समझाओ। (2 अंक)</b></p><p class="st">Syntax error भी Python में exception की तरह बताई जाती है।</p></div><p class="st">पर ZeroDivisionError जैसी गलती सही लिखे code में चलते समय आती है।</p></div>
+<div class="box exam"><div class="t"><b class="tag">परीक्षा का सवाल</b><p><b>finally का उपयोग लिखो। (2 अंक)</b></p><p class="st">गलती हो या न हो, चलता है। जैसे file बंद करना।</p></div></div>

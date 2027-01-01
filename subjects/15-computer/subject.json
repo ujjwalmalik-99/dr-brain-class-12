@@ -1,0 +1,9 @@
+{
+  "id": "computer",
+  "title": "Computer Science",
+  "hindi": "कंप्यूटर विज्ञान",
+  "about": "NCERT: Python, errors, try",
+  "icon": "game",
+  "colour": "#0369A1",
+  "series": "computer"
+}
